@@ -5,6 +5,7 @@ import { mutation, query } from "./_generated/server"
 import type { QueryCtx } from "./_generated/server"
 import type { MutationCtx } from "./_generated/server"
 import { requireAdmin } from "./lib/admin"
+import { mediaUrl } from "./mediaUrl"
 
 const eventFields = {
   title: v.string(),
@@ -20,7 +21,7 @@ async function withImage(ctx: QueryCtx, event: Doc<"events">) {
   if (event.imageMediaId) {
     const media = await ctx.db.get(event.imageMediaId)
     if (media) {
-      const url = media.storageId ? await ctx.storage.getUrl(media.storageId) : media.sourceUrl
+      const url = media.storageId ? await mediaUrl(ctx, media.storageId) : media.sourceUrl
       return { ...event, image: url ?? event.imageUrl ?? "" }
     }
   }

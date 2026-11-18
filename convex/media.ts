@@ -4,16 +4,17 @@ import type { Doc, Id } from "./_generated/dataModel"
 import { mutation, query } from "./_generated/server"
 import type { MutationCtx, QueryCtx } from "./_generated/server"
 import { requireAdmin } from "./lib/admin"
+import { mediaUrl } from "./mediaUrl"
 
 const mediaKind = v.union(v.literal("image"), v.literal("video"))
 const mediaRole = v.union(v.literal("content"), v.literal("decorative"), v.literal("background"))
 
 async function mediaUrls(ctx: QueryCtx, asset: Doc<"mediaAssets">) {
   const url = asset.storageId
-    ? await ctx.storage.getUrl(asset.storageId)
+    ? await mediaUrl(ctx, asset.storageId)
     : (asset.sourceUrl ?? null)
   const thumbnailUrl = asset.thumbnailStorageId
-    ? await ctx.storage.getUrl(asset.thumbnailStorageId)
+    ? await mediaUrl(ctx, asset.thumbnailStorageId)
     : null
   return { thumbnailUrl, url }
 }

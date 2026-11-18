@@ -3,6 +3,7 @@ import type { Id } from "./_generated/dataModel"
 import { mutation, query } from "./_generated/server"
 import type { MutationCtx, QueryCtx } from "./_generated/server"
 import { requireAdmin } from "./lib/admin"
+import { mediaUrl } from "./mediaUrl"
 
 async function hydrateImage(
   ctx: QueryCtx,
@@ -15,7 +16,7 @@ async function hydrateImage(
     const media = await ctx.db.get("mediaAssets", member.imageMediaId)
     if (media) {
       return (
-        (media.storageId ? await ctx.storage.getUrl(media.storageId) : media.sourceUrl) ??
+        (media.storageId ? await mediaUrl(ctx, media.storageId) : media.sourceUrl) ??
         member.imageUrl ??
         ""
       )

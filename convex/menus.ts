@@ -3,6 +3,7 @@ import type { Doc, Id } from "./_generated/dataModel"
 import { mutation, query } from "./_generated/server"
 import type { MutationCtx, QueryCtx } from "./_generated/server"
 import { requireAdmin } from "./lib/admin"
+import { mediaUrl } from "./mediaUrl"
 
 const layoutValidator = v.union(
   v.literal("imageLeft"),
@@ -20,7 +21,7 @@ async function assetUrl(ctx: QueryCtx, id: Id<"mediaAssets"> | undefined) {
   if (!id) return null
   const asset = await ctx.db.get(id)
   if (!asset) return null
-  return asset.storageId ? await ctx.storage.getUrl(asset.storageId) : (asset.sourceUrl ?? null)
+  return asset.storageId ? await mediaUrl(ctx, asset.storageId) : (asset.sourceUrl ?? null)
 }
 
 const menuUsagePage = (pageId: Id<"menuPages">) => `menu:${pageId}`

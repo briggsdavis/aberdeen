@@ -1,6 +1,7 @@
 import { v } from "convex/values"
 import { mutation, query } from "./_generated/server"
 import { requireAdmin } from "./lib/admin"
+import { mediaUrl } from "./mediaUrl"
 
 const linkValidator = v.object({
   href: v.string(),
@@ -30,8 +31,8 @@ export const getPage = query({
         const asset = await ctx.db.get(mediaId)
         if (!asset) return
         const [url, thumbnailUrl] = await Promise.all([
-          asset.storageId ? ctx.storage.getUrl(asset.storageId) : asset.sourceUrl,
-          asset.thumbnailStorageId ? ctx.storage.getUrl(asset.thumbnailStorageId) : null,
+          asset.storageId ? mediaUrl(ctx, asset.storageId) : asset.sourceUrl,
+          asset.thumbnailStorageId ? mediaUrl(ctx, asset.thumbnailStorageId) : null,
         ])
         if (url) mediaByKey[key] = { kind: asset.kind, thumbnailUrl, url }
       }),

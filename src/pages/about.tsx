@@ -69,7 +69,7 @@ function HeroSection() {
 }
 
 function StorySection() {
-  const framedImage = usePageImage("about-hero-postcard") ?? aboutFramedImage
+  const framedImage = usePageImage("about.story.image") ?? aboutFramedImage
 
   return (
     <section className="relative isolate grid gap-12 overflow-hidden bg-oyster-white px-5 pt-16 pb-4 md:grid-cols-[0.8fr_1.2fr] md:px-8 md:pt-24 md:pb-6">
@@ -81,7 +81,7 @@ function StorySection() {
         <FramedPhoto
           alt="People on a catamaran sailboat in the ocean"
           className="w-full"
-          imageCmsSlot="about-hero-postcard"
+          imageCmsSlot="about.story.image"
           src={framedImage}
           variant="03"
         />

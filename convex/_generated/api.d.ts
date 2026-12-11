@@ -8,7 +8,7 @@
  * @module
  */
 
-import type * as admin from "../admin.js";
+import type * as access from "../access.js";
 import type * as analytics from "../analytics.js";
 import type * as auth from "../auth.js";
 import type * as bootstrap from "../bootstrap.js";
@@ -30,7 +30,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  admin: typeof admin;
+  access: typeof access;
   analytics: typeof analytics;
   auth: typeof auth;
   bootstrap: typeof bootstrap;

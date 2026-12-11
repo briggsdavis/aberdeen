@@ -14,6 +14,7 @@ import {
   Plus,
   SignOut,
   SlidersHorizontal,
+  UserGear,
   Users,
   Wine,
   X,
@@ -23,6 +24,7 @@ import { useCallback, useEffect, useState } from "react"
 import type { ReactNode } from "react"
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from "react-router"
 import { api } from "../../convex/_generated/api"
+import AccessEditor from "../admin/access"
 import Dashboard from "../admin/dashboard"
 import EventsEditor from "../admin/events-editor"
 import InquiryInbox from "../admin/inquiry-inbox"
@@ -198,7 +200,7 @@ function SidebarLink({
 
 function AdminShell() {
   const { signOut } = useAuthActions()
-  const admin = useQuery(api.admin.currentAdmin)
+  const admin = useQuery(api.access.me)
   const ensureInitialized = useMutation(api.bootstrap.ensureInitialized)
   const initializeMenus = useMutation(api.menus.initializeDefaults)
   const menuPages = useQuery(api.menus.listAdmin)
@@ -208,14 +210,18 @@ function AdminShell() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    void ensureInitialized()
-  }, [ensureInitialized])
+    if (admin === null) void signOut()
+  }, [admin, signOut])
 
   useEffect(() => {
-    if (menuPages?.length === 0) {
+    if (admin) void ensureInitialized()
+  }, [admin, ensureInitialized])
+
+  useEffect(() => {
+    if (admin && menuPages?.length === 0) {
       void initializeMenus({ pages: defaultMenus })
     }
-  }, [initializeMenus, menuPages])
+  }, [admin, initializeMenus, menuPages])
 
   useRenderSync(location.pathname, () => setMobileOpen(false))
 
@@ -327,6 +333,11 @@ function AdminShell() {
         <SidebarLink icon={<ImageSquare size={18} />} to="/admin/media">
           Media library
         </SidebarLink>
+        {admin && admin.role !== "admin" ? (
+          <SidebarLink icon={<UserGear size={18} />} to="/admin/access">
+            Access
+          </SidebarLink>
+        ) : null}
       </nav>
       <div className="mt-auto border-t border-white/10 pt-4">
         <a
@@ -386,6 +397,7 @@ function AdminShell() {
             <Route path="menus/new" element={<MenuPagesEditor creating />} />
             <Route path="menus/:pageId" element={<MenuPagesEditor />} />
             <Route path="inquiries" element={<InquiryInbox />} />
+            <Route path="access" element={<AccessEditor />} />
             <Route
               path="media"
               element={

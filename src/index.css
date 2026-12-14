@@ -592,7 +592,7 @@ html.cms-preview-mode .scrapbook-gallery-track > [aria-hidden="true"] {
   display: none;
 }
 
-:is(.public-site-main, .site-footer, header) :is(a, button, article, img) {
+:is(.public-site-main, .site-footer, header) :is(a, button, img) {
   transition-duration: 900ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }

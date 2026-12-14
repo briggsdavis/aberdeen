@@ -164,7 +164,7 @@ function StaffCard({ index, person }: { index: number; person: PublicStaffMember
         <div className="p-5">
           <p className="font-utility text-xs tracking-[0.18em] uppercase">{person.role}</p>
           <h2 className="mt-3 font-display text-5xl leading-none">{person.name}</h2>
-          <p className="mt-4 leading-7 text-kelp-ink/80">{person.biography}</p>
+          <p className="mt-4 leading-7 whitespace-pre-line text-kelp-ink/80">{person.biography}</p>
         </div>
       </ImageTilt>
     </motion.article>

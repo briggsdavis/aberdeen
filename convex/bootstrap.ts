@@ -252,9 +252,8 @@ export const ensureInitialized = mutation({
     )
 
     const hours = [
-      ["Monday - Thursday", "5 PM - 10 PM"],
-      ["Friday - Saturday", "4 PM - 11 PM"],
-      ["Sunday", "4 PM - 9 PM"],
+      ["Wednesday - Saturday", "5 PM - 10 PM"],
+      ["Sunday", "5 PM - 9 PM"],
     ]
     await Promise.all(
       hours.map(([label, value], order) => ctx.db.insert("openingHours", { label, value, order })),

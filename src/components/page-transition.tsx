@@ -113,6 +113,31 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   )
 }
 
+export function useInternalLinkClick() {
+  const transition = useContext(PageTransitionContext)
+
+  return useCallback(
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      const anchor = event.currentTarget
+      if (!transition || event.defaultPrevented || !shouldHandleClick(event, anchor.target)) return
+
+      const url = new URL(anchor.href)
+      const isFile = /\.[^/]+$/.test(url.pathname)
+      if (
+        url.origin !== window.location.origin ||
+        url.pathname === window.location.pathname ||
+        isFile
+      ) {
+        return
+      }
+
+      event.preventDefault()
+      void transition.startPageTransition(`${url.pathname}${url.search}${url.hash}`)
+    },
+    [transition],
+  )
+}
+
 export function TransitionLink({
   onClick,
   preventScrollReset,

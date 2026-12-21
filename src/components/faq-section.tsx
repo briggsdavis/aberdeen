@@ -6,6 +6,7 @@ import { fadeIn } from "../lib/motion"
 import { standardActionTone } from "../lib/standard-action"
 import { FramedPhoto } from "./framed-photo"
 import type { FrameVariant } from "./framed-photo"
+import { useInternalLinkClick } from "./page-transition"
 
 const restaurantFaqs = [
   {
@@ -63,6 +64,7 @@ export function FaqSection({
   items?: readonly { answer: string; question: string }[]
 }) {
   const hasAccentPhotos = Boolean(accentPhotos?.length)
+  const handleLinkClick = useInternalLinkClick()
 
   return (
     <section className="relative overflow-hidden bg-aberdeen-blue px-5 py-16 text-aberdeen-peach md:px-8 md:py-24">
@@ -100,6 +102,7 @@ export function FaqSection({
               data-cms-link-key={`${cmsKeyPrefix}.link`}
               data-standard-action-tone={standardActionTone(ctaToneIndex)}
               href={ctaHref}
+              onClick={handleLinkClick}
               {...fadeIn(0.15)}
             >
               {ctaLabel}

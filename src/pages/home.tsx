@@ -15,6 +15,7 @@ import { FaqSection, homepageFaqs } from "../components/faq-section"
 import { FramedPhoto } from "../components/framed-photo"
 import { ImageTilt } from "../components/image-tilt"
 import OpenTableReservation from "../components/opentable-reservation"
+import { useInternalLinkClick } from "../components/page-transition"
 import { fadeIn, fadeInPlace } from "../lib/motion"
 import { usePageImage, useRequiredPageImage, useShellData } from "../lib/public-data"
 import { reservationHref, reservationLinkProps } from "../lib/reservations"
@@ -160,6 +161,7 @@ function HeroSection({ playIntro }: { playIntro: boolean }) {
   const shouldReduceMotion = useReducedMotion()
   const animateIntro = playIntro && !shouldReduceMotion
   const introDelay = animateIntro ? 2.95 : 0
+  const handleLinkClick = useInternalLinkClick()
 
   return (
     <section
@@ -264,6 +266,7 @@ function HeroSection({ playIntro }: { playIntro: boolean }) {
                 className="aberdeen-action min-w-0 flex-1 font-bold [--surface-action-background:white] [--surface-action-color:var(--color-aberdeen-blue)] [--surface-action-fill:var(--color-aberdeen-peach)] [--surface-action-hover-color:var(--color-aberdeen-blue)]"
                 data-cms-link-key="home.hero.menu"
                 href="/menu/food"
+                onClick={handleLinkClick}
               >
                 Menu
               </a>
@@ -348,6 +351,7 @@ function IntroSection() {
 }
 
 function MenuSection() {
+  const handleLinkClick = useInternalLinkClick()
   const { menuPages } = useShellData()
   const foodImage = useRequiredPageImage("home.menus.food.image", menuFoodImage)
   const spiritsImage = useRequiredPageImage("home.menus.spirits.image", menuSpiritsImage)
@@ -409,6 +413,7 @@ function MenuSection() {
             className="group block bg-aberdeen-peach text-aberdeen-blue"
             href={menu.href}
             key={menu.title}
+            onClick={handleLinkClick}
             {...fadeIn(index * 0.08)}
           >
             <div
@@ -701,6 +706,8 @@ function ReservationEditorialSection() {
 }
 
 function EventsSection() {
+  const handleLinkClick = useInternalLinkClick()
+
   return (
     <section className="relative isolate overflow-hidden bg-oyster-white px-5 py-16 md:px-8 md:py-24">
       <motion.div
@@ -726,6 +733,7 @@ function EventsSection() {
             data-cms-link-key="home.events.link"
             data-standard-action-tone={standardActionTone(5)}
             href="/events"
+            onClick={handleLinkClick}
           >
             View events
           </a>

@@ -3,6 +3,7 @@ import { motion } from "motion/react"
 import { useEffect, useState } from "react"
 import { Decoration } from "../components/decoration"
 import { FramedPhoto } from "../components/framed-photo"
+import { useInternalLinkClick } from "../components/page-transition"
 import { fadeIn, fadeInPlace } from "../lib/motion"
 import { usePageImage, usePublicEvents, useRequiredPageImage } from "../lib/public-data"
 import { standardActionTone } from "../lib/standard-action"
@@ -545,6 +546,7 @@ function occursOnDate(event: DisplayEvent, date: Date) {
 
 function PrivateEventsSection() {
   const image = usePageImage("events.private.image") ?? privateEventsImage
+  const handleLinkClick = useInternalLinkClick()
 
   return (
     <section className="bg-aberdeen-blue px-5 py-16 text-aberdeen-peach md:px-8 md:py-24">
@@ -568,6 +570,7 @@ function PrivateEventsSection() {
             data-cms-link-key="events.private.link"
             data-standard-action-tone={standardActionTone(0)}
             href="/contact"
+            onClick={handleLinkClick}
           >
             Start planning
           </a>

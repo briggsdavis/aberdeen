@@ -29,9 +29,8 @@ export default function MenuPage() {
       />
       {menu.sections.map((section) => {
         if (section.layout === "paired") {
-          const first = section.groups[0]
-          const second = section.groups[1]
-          if (!first || !second) return null
+          const [first, second] = section.groups.filter((group) => group.items.length > 0)
+          if (!first) return null
           return (
             <MenuPairSection
               background={section.background}

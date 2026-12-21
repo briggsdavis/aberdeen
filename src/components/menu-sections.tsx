@@ -219,7 +219,7 @@ export function MenuPairSection({
   first: MenuGroup
   footnote?: string
   map: string
-  second: MenuGroup
+  second?: MenuGroup
 }) {
   return (
     <section
@@ -239,9 +239,11 @@ export function MenuPairSection({
           src={map}
         />
       ) : null}
-      <div className="relative z-10 grid gap-12 md:grid-cols-2 md:gap-16">
+      <div className={`relative z-10 grid gap-12 md:gap-16 ${second ? "md:grid-cols-2" : "mx-auto max-w-3xl"}`}>
         <MenuList group={first} inverted={background === "blue"} />
-        <MenuList delay={0.08} group={second} inverted={background === "blue"} />
+        {second ? (
+          <MenuList delay={0.08} group={second} inverted={background === "blue"} />
+        ) : null}
       </div>
       {footnote ? (
         <motion.p

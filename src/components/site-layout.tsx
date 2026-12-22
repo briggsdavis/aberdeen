@@ -6,6 +6,7 @@ import CmsDomBridge from "./cms-dom-bridge"
 import { PageTransitionProvider } from "./page-transition"
 import SiteFooter from "./site-footer"
 import SiteHeader from "./site-header"
+import SitePopup from "./site-popup"
 import SmoothScroll from "./smooth-scroll"
 
 function SiteLayout() {
@@ -62,6 +63,9 @@ function SiteLayout() {
           </main>
           <CmsDomBridge />
           {focusedEditorPreview ? null : <SiteFooter />}
+          {editorPreview ? null : (
+            <SitePopup key={location.pathname} playHomeIntro={playHomeIntro} />
+          )}
         </PageTransitionProvider>
       </div>
     </MotionConfig>

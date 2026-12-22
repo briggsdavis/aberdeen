@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "convex/react"
 import { useCallback, useMemo, useState } from "react"
 import { api } from "../../convex/_generated/api"
 import type { Id } from "../../convex/_generated/dataModel"
+import { toDateInput } from "../lib/date-input"
 import MediaLibrary from "./media-library"
 import type { MediaSelection } from "./media-library"
 import {
@@ -26,12 +27,6 @@ type EventForm = {
   image?: string
   imageUrl?: string
   imageMediaId?: Id<"mediaAssets">
-}
-
-function toDateInput(timestamp: number) {
-  const date = new Date(timestamp)
-  const offset = date.getTimezoneOffset() * 60_000
-  return new Date(timestamp - offset).toISOString().slice(0, 16)
 }
 
 const emptyEvent: EventForm = {

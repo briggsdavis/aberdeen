@@ -20,6 +20,7 @@ import type * as lib_admin from "../lib/admin.js";
 import type * as media from "../media.js";
 import type * as mediaUrl from "../mediaUrl.js";
 import type * as menus from "../menus.js";
+import type * as popups from "../popups.js";
 import type * as site from "../site.js";
 import type * as staff from "../staff.js";
 
@@ -42,6 +43,7 @@ declare const fullApi: ApiFromModules<{
   media: typeof media;
   mediaUrl: typeof mediaUrl;
   menus: typeof menus;
+  popups: typeof popups;
   site: typeof site;
   staff: typeof staff;
 }>;

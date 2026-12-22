@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "convex/react"
+import type { FunctionReturnType } from "convex/server"
 import { createContext, useContext, useEffect, useMemo } from "react"
 import type { ReactNode } from "react"
 import { useLocation } from "react-router"
@@ -32,6 +33,10 @@ type InquiryInput = {
   message: string
 }
 
+export type PublicPopup = FunctionReturnType<typeof api.popups.listPublic>[number]
+
+const noPopups: PublicPopup[] = []
+const PopupsContext = createContext(noPopups)
 const PageContentContext = createContext({ content: emptyPageContent, ready: true })
 const ShellDataContext = createContext<{
   menuPages: MenuNavigationPage[] | undefined
@@ -68,6 +73,7 @@ export function PublicDataProvider({ children }: { children: ReactNode }) {
     : ""
   const menu = useQuery(api.menus.getPublicBySlug, menuSlug ? { slug: menuSlug } : "skip")
   const menuPages = useQuery(api.menus.listPublicNavigation, isAdmin ? "skip" : {})
+  const popups = useQuery(api.popups.listPublic, isAdmin ? "skip" : {})
   const trackPageView = useMutation(api.analytics.trackPageView)
   const submitInquiry = useMutation(api.inquiries.submit)
 
@@ -97,7 +103,11 @@ export function PublicDataProvider({ children }: { children: ReactNode }) {
         <MenuDataContext.Provider value={menuData}>
           <EventsContext.Provider value={visibleEvents}>
             <StaffContext.Provider value={visibleStaff}>
-              <InquiryContext.Provider value={submitInquiry}>{children}</InquiryContext.Provider>
+              <InquiryContext.Provider value={submitInquiry}>
+                <PopupsContext.Provider value={popups ?? noPopups}>
+                  {children}
+                </PopupsContext.Provider>
+              </InquiryContext.Provider>
             </StaffContext.Provider>
           </EventsContext.Provider>
         </MenuDataContext.Provider>
@@ -167,6 +177,10 @@ export function useMenuData(slug: string) {
 
 export function usePublicEvents() {
   return useContext(EventsContext)
+}
+
+export function usePublicPopups() {
+  return useContext(PopupsContext)
 }
 
 export function usePublicStaff() {

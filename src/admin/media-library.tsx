@@ -41,6 +41,7 @@ const pageLabels: Record<string, string> = {
   "/menu/food": "Food menu",
   "/menu/spirits": "Spirits menu",
   "/menu/beverages": "Beverages menu",
+  popups: "Pop-ups",
 }
 
 const allMediaKinds: MediaKind[] = ["image", "video"]

@@ -11,6 +11,7 @@ import {
   ImageSquare,
   Info,
   List,
+  Megaphone,
   Plus,
   SignOut,
   SlidersHorizontal,
@@ -31,6 +32,7 @@ import InquiryInbox from "../admin/inquiry-inbox"
 import MediaLibrary from "../admin/media-library"
 import MenuPagesEditor from "../admin/menu-pages-editor"
 import PageEditor from "../admin/page-editor"
+import PopupsEditor from "../admin/popups-editor"
 import SettingsEditor from "../admin/settings-editor"
 import StaffEditor from "../admin/staff-editor"
 import { PageHeading } from "../admin/ui"
@@ -327,6 +329,9 @@ function AdminShell() {
         <SidebarLink icon={<CalendarBlank size={18} />} to="/admin/events">
           Events
         </SidebarLink>
+        <SidebarLink icon={<Megaphone size={18} />} to="/admin/popups">
+          Pop-ups
+        </SidebarLink>
         <SidebarLink icon={<EnvelopeSimple size={18} />} to="/admin/inquiries">
           Inquiries
         </SidebarLink>
@@ -394,6 +399,7 @@ function AdminShell() {
             <Route path="pages/contact" element={<PageEditor page="/contact" />} />
             <Route path="pages/settings" element={<SettingsEditor />} />
             <Route path="events" element={<EventsEditor />} />
+            <Route path="popups" element={<PopupsEditor />} />
             <Route path="menus/new" element={<MenuPagesEditor creating />} />
             <Route path="menus/:pageId" element={<MenuPagesEditor />} />
             <Route path="inquiries" element={<InquiryInbox />} />

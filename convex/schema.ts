@@ -117,6 +117,20 @@ export default defineSchema({
   })
     .index("by_startsAt", ["startsAt"])
     .index("by_status_and_startsAt", ["status", "startsAt"]),
+  popups: defineTable({
+    title: v.string(),
+    message: v.string(),
+    imageMediaId: v.optional(v.id("mediaAssets")),
+    buttonLabel: v.string(),
+    buttonUrl: v.string(),
+    page: v.string(),
+    frequency: v.union(v.literal("visit"), v.literal("week"), v.literal("once")),
+    delaySeconds: v.number(),
+    startsAt: v.optional(v.number()),
+    endsAt: v.optional(v.number()),
+    active: v.boolean(),
+    updatedAt: v.number(),
+  }).index("by_active", ["active"]),
   siteSettings: defineTable({
     key: v.string(),
     value: v.string(),

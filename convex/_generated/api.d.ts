@@ -13,9 +13,11 @@ import type * as analytics from "../analytics.js";
 import type * as auth from "../auth.js";
 import type * as bootstrap from "../bootstrap.js";
 import type * as content from "../content.js";
+import type * as crons from "../crons.js";
 import type * as events from "../events.js";
 import type * as http from "../http.js";
 import type * as inquiries from "../inquiries.js";
+import type * as inquiryEmails from "../inquiryEmails.js";
 import type * as lib_admin from "../lib/admin.js";
 import type * as media from "../media.js";
 import type * as mediaUrl from "../mediaUrl.js";
@@ -36,9 +38,11 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   bootstrap: typeof bootstrap;
   content: typeof content;
+  crons: typeof crons;
   events: typeof events;
   http: typeof http;
   inquiries: typeof inquiries;
+  inquiryEmails: typeof inquiryEmails;
   "lib/admin": typeof lib_admin;
   media: typeof media;
   mediaUrl: typeof mediaUrl;
@@ -74,4 +78,6 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  resend: import("@convex-dev/resend/_generated/component.js").ComponentApi<"resend">;
+};

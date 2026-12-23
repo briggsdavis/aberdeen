@@ -1,5 +1,6 @@
 import { v } from "convex/values"
 import { mutation, query } from "./_generated/server"
+import { sendInquiryNotification } from "./inquiryEmails"
 import { requireAdmin } from "./lib/admin"
 
 const inquiryType = v.union(v.literal("contact"), v.literal("privateEvent"))
@@ -19,7 +20,7 @@ export const submit = mutation({
     const phone = args.phone?.trim() || undefined
     const message = args.message.trim()
 
-    if (!name || !email.includes("@") || !message) {
+    if (!name || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) || !message) {
       throw new Error("Please provide your name, a valid email, and a message.")
     }
     if (name.length > 160 || email.length > 320 || (phone?.length ?? 0) > 160) {
@@ -29,16 +30,21 @@ export const submit = mutation({
       throw new Error("Please shorten your message to 4,000 characters or fewer.")
     }
 
-    return await ctx.db.insert("inquiries", {
-      type: args.type,
-      name,
-      email,
-      ...(phone ? { phone } : {}),
-      message,
+    const inquiry = { type: args.type, name, email, ...(phone ? { phone } : {}), message }
+    const id = await ctx.db.insert("inquiries", {
+      ...inquiry,
       status: "new",
       starred: false,
       createdAt: Date.now(),
     })
+
+    try {
+      await sendInquiryNotification(ctx, inquiry)
+    } catch (error) {
+      console.error("Inquiry notification could not be queued", id, error)
+    }
+
+    return id
   },
 })
 

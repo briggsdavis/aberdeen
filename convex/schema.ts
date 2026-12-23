@@ -165,6 +165,7 @@ export default defineSchema({
     .index("by_createdAt", ["createdAt"])
     .index("by_status_and_createdAt", ["status", "createdAt"])
     .index("by_type_and_createdAt", ["type", "createdAt"]),
+  subscribers: defineTable({ email: v.string() }).index("by_email", ["email"]),
   pageViews: defineTable({
     path: v.string(),
     sessionId: v.string(),

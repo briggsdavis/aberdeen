@@ -1,5 +1,6 @@
 import { googleMapsPlaceUrl, restaurantAddress } from "../lib/location"
 import { usePageVisibility, useShellData } from "../lib/public-data"
+import EmailSignup from "./email-signup"
 import { TransitionLink } from "./page-transition"
 
 const pageLinks = [
@@ -151,6 +152,8 @@ function SiteFooter() {
             </dl>
           </div>
         </div>
+
+        <EmailSignup />
 
         <div className="mt-4 border-t border-aberdeen-blue/20 pt-5">
           <div className="flex flex-col gap-4 font-utility text-[0.68rem] tracking-[0.13em] text-aberdeen-blue/65 uppercase md:flex-row md:items-center md:justify-between">

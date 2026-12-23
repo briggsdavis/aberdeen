@@ -17,6 +17,7 @@ import {
   SlidersHorizontal,
   UserGear,
   Users,
+  UsersThree,
   Wine,
   X,
 } from "@phosphor-icons/react"
@@ -35,6 +36,7 @@ import PageEditor from "../admin/page-editor"
 import PopupsEditor from "../admin/popups-editor"
 import SettingsEditor from "../admin/settings-editor"
 import StaffEditor from "../admin/staff-editor"
+import Subscribers from "../admin/subscribers"
 import { PageHeading } from "../admin/ui"
 import { defaultMenus } from "../data/default-menus"
 import { useRenderSync } from "../lib/use-render-sync"
@@ -335,6 +337,9 @@ function AdminShell() {
         <SidebarLink icon={<EnvelopeSimple size={18} />} to="/admin/inquiries">
           Inquiries
         </SidebarLink>
+        <SidebarLink icon={<UsersThree size={18} />} to="/admin/subscribers">
+          Subscribers
+        </SidebarLink>
         <SidebarLink icon={<ImageSquare size={18} />} to="/admin/media">
           Media library
         </SidebarLink>
@@ -403,6 +408,7 @@ function AdminShell() {
             <Route path="menus/new" element={<MenuPagesEditor creating />} />
             <Route path="menus/:pageId" element={<MenuPagesEditor />} />
             <Route path="inquiries" element={<InquiryInbox />} />
+            <Route path="subscribers" element={<Subscribers />} />
             <Route path="access" element={<AccessEditor />} />
             <Route
               path="media"

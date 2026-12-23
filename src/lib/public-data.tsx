@@ -51,6 +51,9 @@ const MenuDataContext = createContext<{
 const EventsContext = createContext<PublicEvent[]>(defaultEvents)
 const StaffContext = createContext<PublicStaffMember[]>(defaultStaff)
 const InquiryContext = createContext<((input: InquiryInput) => Promise<unknown>) | null>(null)
+const SubscribeContext = createContext<((input: { email: string }) => Promise<unknown>) | null>(
+  null,
+)
 
 function getSessionId() {
   const key = "aberdeen-analytics-session"
@@ -76,6 +79,7 @@ export function PublicDataProvider({ children }: { children: ReactNode }) {
   const popups = useQuery(api.popups.listPublic, isAdmin ? "skip" : {})
   const trackPageView = useMutation(api.analytics.trackPageView)
   const submitInquiry = useMutation(api.inquiries.submit)
+  const subscribe = useMutation(api.subscribers.subscribe)
 
   useEffect(() => {
     if (isAdmin || getCmsPreview(location.search)) return
@@ -104,9 +108,11 @@ export function PublicDataProvider({ children }: { children: ReactNode }) {
           <EventsContext.Provider value={visibleEvents}>
             <StaffContext.Provider value={visibleStaff}>
               <InquiryContext.Provider value={submitInquiry}>
-                <PopupsContext.Provider value={popups ?? noPopups}>
-                  {children}
-                </PopupsContext.Provider>
+                <SubscribeContext.Provider value={subscribe}>
+                  <PopupsContext.Provider value={popups ?? noPopups}>
+                    {children}
+                  </PopupsContext.Provider>
+                </SubscribeContext.Provider>
               </InquiryContext.Provider>
             </StaffContext.Provider>
           </EventsContext.Provider>
@@ -189,4 +195,8 @@ export function usePublicStaff() {
 
 export function useSubmitInquiry() {
   return useContext(InquiryContext)
+}
+
+export function useSubscribe() {
+  return useContext(SubscribeContext)
 }

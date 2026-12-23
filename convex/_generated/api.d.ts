@@ -25,6 +25,7 @@ import type * as menus from "../menus.js";
 import type * as popups from "../popups.js";
 import type * as site from "../site.js";
 import type * as staff from "../staff.js";
+import type * as subscribers from "../subscribers.js";
 
 import type {
   ApiFromModules,
@@ -50,6 +51,7 @@ declare const fullApi: ApiFromModules<{
   popups: typeof popups;
   site: typeof site;
   staff: typeof staff;
+  subscribers: typeof subscribers;
 }>;
 
 /**

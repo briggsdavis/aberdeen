@@ -331,13 +331,7 @@
     background-position: center 52%;
     background-size: cover;
     content: "";
-    opacity: 0;
     pointer-events: none;
-    transition: opacity 500ms ease;
-  }
-
-  .teak-nav.is-active::before {
-    opacity: 1;
   }
 
   .white-compass {

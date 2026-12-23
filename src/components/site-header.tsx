@@ -20,11 +20,9 @@ function SiteHeader({ playHomeIntro }: { playHomeIntro: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
   const [isHomeIntroActive, setIsHomeIntroActive] = useState(playHomeIntro && !shouldReduceMotion)
-  const [isScrolled, setIsScrolled] = useState(false)
   const [menuPreviewOpen, setMenuPreviewOpen] = useState(false)
   const menuCloseTimer = useRef<number | null>(null)
   const [activeMenuPreviewSlug, setActiveMenuPreviewSlug] = useState<string | null>(null)
-  const isContactPage = location.pathname === "/contact"
   const { menuPages, site } = useShellData()
   const pageVisibility = usePageVisibility()
   const firstMenuSlug = menuPages?.[0]?.slug
@@ -49,7 +47,6 @@ function SiteHeader({ playHomeIntro }: { playHomeIntro: boolean }) {
     activeMenuPreviewSlug === null
       ? menuPreviews[0]
       : menuPreviews.find((menu) => menu.slug === activeMenuPreviewSlug)
-  const isNavigationActive = isContactPage || isScrolled || isMenuOpen
   const closeMenu = useCallback(() => setIsMenuOpen(false), [])
   const toggleMenu = useCallback(() => setIsMenuOpen((isOpen) => !isOpen), [])
   const cancelMenuPreviewClose = useCallback(() => {
@@ -82,7 +79,6 @@ function SiteHeader({ playHomeIntro }: { playHomeIntro: boolean }) {
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY
-      setIsScrolled(currentScrollY > 12)
       const distance = currentScrollY - lastScrollY
       const changedDirection =
         (distance > 0 && accumulatedDistance < 0) || (distance < 0 && accumulatedDistance > 0)
@@ -131,9 +127,9 @@ function SiteHeader({ playHomeIntro }: { playHomeIntro: boolean }) {
     <motion.header
       animate={{ y: isHidden || isHomeIntroActive ? "-100%" : "0%" }}
       className={`teak-nav fixed inset-x-0 top-(--announcement-height) z-40 text-aberdeen-peach transition-[box-shadow] duration-500 will-change-transform ${
-        isNavigationActive
-          ? "is-active shadow-[0_12px_30px_color-mix(in_srgb,var(--color-kelp-ink)_28%,transparent)]"
-          : "bg-transparent shadow-none"
+        isHomeIntroActive
+          ? "shadow-none"
+          : "shadow-[0_12px_30px_color-mix(in_srgb,var(--color-kelp-ink)_28%,transparent)]"
       }`}
       initial={false}
       onFocusCapture={() => setIsHidden(false)}
@@ -145,21 +141,11 @@ function SiteHeader({ playHomeIntro }: { playHomeIntro: boolean }) {
       <div className="flex items-center justify-between px-5 py-4 md:px-8">
         <motion.div {...homeIntroReveal(0)}>
           <TransitionLink className="nav-logo block w-36 md:w-44" onClick={closeMenu} to="/">
-            <img
-              alt="Aberdeen"
-              className={`transition-[filter] duration-500 ${
-                location.pathname === "/" && !isNavigationActive
-                  ? "drop-shadow-[0_2px_4px_color-mix(in_srgb,var(--color-aberdeen-blue)_24%,transparent)]"
-                  : "drop-shadow-none"
-              }`}
-              src="/brand/aberdeen-wordmark-peach.png?v=2"
-            />
+            <img alt="Aberdeen" src="/brand/aberdeen-wordmark-peach.png?v=2" />
           </TransitionLink>
         </motion.div>
         <motion.nav
-          className={`hidden items-center gap-7 font-utility text-sm tracking-[0.16em] uppercase transition-colors duration-500 md:flex ${
-            isNavigationActive ? "text-white" : "text-aberdeen-blue"
-          }`}
+          className="hidden items-center gap-7 font-utility text-sm tracking-[0.16em] text-white uppercase md:flex"
           {...homeIntroReveal(1)}
         >
           {visibleNavItems.map((item, index) => (
@@ -246,11 +232,7 @@ function SiteHeader({ playHomeIntro }: { playHomeIntro: boolean }) {
         </motion.nav>
         <motion.div className="hidden md:block" {...homeIntroReveal(visibleNavItems.length + 1)}>
           <a
-            className={`aberdeen-action border border-white bg-white px-4 py-2 font-utility text-sm tracking-[0.14em] text-near-black uppercase transition-[box-shadow] duration-500 [--action-fill:var(--color-aberdeen-blue)] hover:text-white ${
-              isNavigationActive
-                ? "shadow-none"
-                : "shadow-[0_3px_10px_color-mix(in_srgb,var(--color-aberdeen-blue)_20%,transparent)]"
-            }`}
+            className="aberdeen-action border border-white bg-white px-4 py-2 font-utility text-sm tracking-[0.14em] text-near-black uppercase [--action-fill:var(--color-aberdeen-blue)] hover:text-white"
             href={reservationUrl}
             {...reservationLinkProps}
           >

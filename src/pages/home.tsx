@@ -165,7 +165,7 @@ function HeroSection({ playIntro }: { playIntro: boolean }) {
 
   return (
     <section
-      className="relative min-h-svh overflow-hidden bg-oyster-white text-aberdeen-peach"
+      className="relative min-h-[calc(100svh-var(--announcement-height))] overflow-hidden bg-oyster-white text-aberdeen-peach"
       data-hero-intro
     >
       <motion.div
@@ -224,7 +224,7 @@ function HeroSection({ playIntro }: { playIntro: boolean }) {
           duration: animateIntro ? 0.864 : 0,
         }}
       />
-      <div className="relative z-10 grid min-h-svh items-end px-5 pt-28 pb-6 md:px-8 md:pt-32 md:pb-10">
+      <div className="relative z-10 grid min-h-[calc(100svh-var(--announcement-height))] items-end px-5 pt-28 pb-6 md:px-8 md:pt-32 md:pb-10">
         <div className="grid w-full items-end gap-6 md:grid-cols-[minmax(0,1fr)_minmax(22rem,31rem)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(27rem,34rem)]">
           <div className="flex max-w-[46rem] flex-col items-start gap-6 text-left md:gap-7">
             <motion.p

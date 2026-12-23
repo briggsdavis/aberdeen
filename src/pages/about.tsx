@@ -235,7 +235,7 @@ function GroupSection() {
             ))}
           </div>
         </div>
-        <div className="order-first grid grid-cols-[1.08fr_0.92fr] items-start gap-4 md:sticky md:top-24 md:order-none md:h-[calc(100svh-8rem)] md:gap-6">
+        <div className="order-first grid grid-cols-[1.08fr_0.92fr] items-start gap-4 md:sticky md:top-[calc(6rem+var(--announcement-height))] md:order-none md:h-[calc(100svh-8rem-var(--announcement-height))] md:gap-6">
           <motion.div
             className="about-pillars-image relative h-[28rem] md:h-full"
             {...fadeIn(0.12)}

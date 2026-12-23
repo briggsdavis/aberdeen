@@ -6,6 +6,7 @@ import {
   ChartLineUp,
   Coffee,
   EnvelopeSimple,
+  FlagBanner,
   ForkKnife,
   House,
   ImageSquare,
@@ -27,6 +28,7 @@ import type { ReactNode } from "react"
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from "react-router"
 import { api } from "../../convex/_generated/api"
 import AccessEditor from "../admin/access"
+import AnnouncementsEditor from "../admin/announcements-editor"
 import Dashboard from "../admin/dashboard"
 import EventsEditor from "../admin/events-editor"
 import InquiryInbox from "../admin/inquiry-inbox"
@@ -334,6 +336,9 @@ function AdminShell() {
         <SidebarLink icon={<Megaphone size={18} />} to="/admin/popups">
           Pop-ups
         </SidebarLink>
+        <SidebarLink icon={<FlagBanner size={18} />} to="/admin/announcements">
+          Announcement bar
+        </SidebarLink>
         <SidebarLink icon={<EnvelopeSimple size={18} />} to="/admin/inquiries">
           Inquiries
         </SidebarLink>
@@ -405,6 +410,7 @@ function AdminShell() {
             <Route path="pages/settings" element={<SettingsEditor />} />
             <Route path="events" element={<EventsEditor />} />
             <Route path="popups" element={<PopupsEditor />} />
+            <Route path="announcements" element={<AnnouncementsEditor />} />
             <Route path="menus/new" element={<MenuPagesEditor creating />} />
             <Route path="menus/:pageId" element={<MenuPagesEditor />} />
             <Route path="inquiries" element={<InquiryInbox />} />

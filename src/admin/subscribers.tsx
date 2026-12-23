@@ -9,12 +9,17 @@ type Subscriber = Doc<"subscribers">
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" })
 
+function signupSource({ popupTitle }: Subscriber) {
+  return popupTitle ?? "Footer"
+}
+
 function downloadCsv(subscribers: Subscriber[]) {
   const rows = subscribers.map(
-    ({ email, _creationTime }) => `${email},${new Date(_creationTime).toISOString()}`,
+    (subscriber) =>
+      `${subscriber.email},${new Date(subscriber._creationTime).toISOString()},"${signupSource(subscriber).replaceAll('"', '""')}"`,
   )
   const url = URL.createObjectURL(
-    new Blob([["Email Address,Signed Up", ...rows].join("\r\n")], {
+    new Blob([["Email Address,Signed Up,Source", ...rows].join("\r\n")], {
       type: "text/csv;charset=utf-8",
     }),
   )
@@ -61,7 +66,7 @@ export default function Subscribers() {
             <DownloadSimple size={16} /> Download CSV
           </PrimaryButton>
         }
-        description="People who joined the mailing list from the website footer."
+        description="People who joined the mailing list from the website footer or a pop-up."
         title="Subscribers"
       />
       <div className="flex flex-wrap items-center gap-4 rounded-xl border border-kelp-ink/15 bg-white p-4 shadow-sm">
@@ -103,9 +108,14 @@ export default function Subscribers() {
               className="flex items-center gap-4 border-b border-kelp-ink/10 px-4 py-3 last:border-0"
               key={subscriber._id}
             >
-              <p className="min-w-0 grow truncate text-sm font-semibold text-kelp-ink/90">
-                {subscriber.email}
-              </p>
+              <div className="min-w-0 grow">
+                <p className="truncate text-sm font-semibold text-kelp-ink/90">
+                  {subscriber.email}
+                </p>
+                <p className="mt-0.5 truncate text-xs text-kelp-ink/60">
+                  {signupSource(subscriber)}
+                </p>
+              </div>
               <p className="shrink-0 text-xs text-kelp-ink/60">
                 {dateFormat.format(subscriber._creationTime)}
               </p>

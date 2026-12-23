@@ -2,14 +2,18 @@ import { X } from "@phosphor-icons/react"
 import { motion } from "motion/react"
 import { useEffect, useRef } from "react"
 import type { MouseEvent } from "react"
+import type { Id } from "../../convex/_generated/dataModel"
+import { SignupForm } from "./email-signup"
 import { useInternalLinkClick } from "./page-transition"
 
 export type PopupContent = {
+  _id?: Id<"popups">
   title: string
   message: string
   image: { alt: string; url: string } | null
   buttonLabel: string
   buttonUrl: string
+  collectEmail?: boolean
 }
 
 export default function PopupDialog({
@@ -88,9 +92,14 @@ export default function PopupDialog({
           {popup.message ? (
             <p className="mt-5 leading-7 whitespace-pre-line text-kelp-ink/80">{popup.message}</p>
           ) : null}
+          {popup.collectEmail ? (
+            <div className="mt-6 w-full">
+              <SignupForm popupId={popup._id} preview={preview} />
+            </div>
+          ) : null}
           {popup.buttonLabel && popup.buttonUrl ? (
             <a
-              className="aberdeen-action mt-8 rounded-full"
+              className={`aberdeen-action rounded-full ${popup.collectEmail ? "mt-4" : "mt-8"}`}
               href={popup.buttonUrl}
               onClick={handleButtonClick}
               rel={external ? "noreferrer" : undefined}

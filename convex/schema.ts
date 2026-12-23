@@ -123,6 +123,7 @@ export default defineSchema({
     imageMediaId: v.optional(v.id("mediaAssets")),
     buttonLabel: v.string(),
     buttonUrl: v.string(),
+    collectEmail: v.optional(v.boolean()),
     page: v.string(),
     frequency: v.union(v.literal("visit"), v.literal("week"), v.literal("once")),
     delaySeconds: v.number(),
@@ -130,6 +131,16 @@ export default defineSchema({
     endsAt: v.optional(v.number()),
     active: v.boolean(),
     updatedAt: v.number(),
+  }).index("by_active", ["active"]),
+  announcementBars: defineTable({
+    text: v.string(),
+    boldText: v.string(),
+    linkUrl: v.string(),
+    textColor: v.string(),
+    barColor: v.string(),
+    startsAt: v.optional(v.number()),
+    endsAt: v.optional(v.number()),
+    active: v.boolean(),
   }).index("by_active", ["active"]),
   siteSettings: defineTable({
     key: v.string(),
@@ -165,7 +176,11 @@ export default defineSchema({
     .index("by_createdAt", ["createdAt"])
     .index("by_status_and_createdAt", ["status", "createdAt"])
     .index("by_type_and_createdAt", ["type", "createdAt"]),
-  subscribers: defineTable({ email: v.string() }).index("by_email", ["email"]),
+  subscribers: defineTable({
+    email: v.string(),
+    // Title of the pop-up they signed up through. Unset for footer signups.
+    popupTitle: v.optional(v.string()),
+  }).index("by_email", ["email"]),
   pageViews: defineTable({
     path: v.string(),
     sessionId: v.string(),

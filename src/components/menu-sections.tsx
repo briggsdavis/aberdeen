@@ -162,7 +162,7 @@ export function MenuImageSection({
 }) {
   const imagePanel = (
     <motion.div
-      className={`${imagePosition === "left" ? "md:order-1" : "md:order-2"} self-start md:sticky md:top-24`}
+      className={`${imagePosition === "left" ? "md:order-1" : "md:order-2"} self-start md:sticky md:top-[calc(6rem+var(--announcement-height))]`}
       {...fadeIn(0.08)}
     >
       <ImageTilt>
@@ -239,11 +239,11 @@ export function MenuPairSection({
           src={map}
         />
       ) : null}
-      <div className={`relative z-10 grid gap-12 md:gap-16 ${second ? "md:grid-cols-2" : "mx-auto max-w-3xl"}`}>
+      <div
+        className={`relative z-10 grid gap-12 md:gap-16 ${second ? "md:grid-cols-2" : "mx-auto max-w-3xl"}`}
+      >
         <MenuList group={first} inverted={background === "blue"} />
-        {second ? (
-          <MenuList delay={0.08} group={second} inverted={background === "blue"} />
-        ) : null}
+        {second ? <MenuList delay={0.08} group={second} inverted={background === "blue"} /> : null}
       </div>
       {footnote ? (
         <motion.p

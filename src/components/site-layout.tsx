@@ -4,6 +4,7 @@ import { Outlet, useLocation } from "react-router"
 import { getCmsPreview } from "../lib/cms-page-content"
 import CmsDomBridge from "./cms-dom-bridge"
 import { PageTransitionProvider } from "./page-transition"
+import SiteAnnouncement from "./site-announcement"
 import SiteFooter from "./site-footer"
 import SiteHeader from "./site-header"
 import SitePopup from "./site-popup"
@@ -55,8 +56,9 @@ function SiteLayout() {
 
   const content = (
     <MotionConfig reducedMotion={editorPreview ? "always" : "user"}>
-      <div className="site-surfaces relative min-h-svh bg-aberdeen-peach text-kelp-ink">
+      <div className="site-surfaces relative min-h-svh bg-aberdeen-peach pt-(--announcement-height) text-kelp-ink">
         <PageTransitionProvider>
+          {editorPreview ? null : <SiteAnnouncement enterDelay={playHomeIntro ? 3050 : 600} />}
           {focusedEditorPreview ? null : <SiteHeader playHomeIntro={playHomeIntro} />}
           <main className="public-site-main relative min-h-svh bg-white">
             <Outlet context={{ playHomeIntro }} />

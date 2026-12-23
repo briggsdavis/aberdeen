@@ -10,6 +10,7 @@
 
 import type * as access from "../access.js";
 import type * as analytics from "../analytics.js";
+import type * as announcements from "../announcements.js";
 import type * as auth from "../auth.js";
 import type * as bootstrap from "../bootstrap.js";
 import type * as content from "../content.js";
@@ -19,6 +20,7 @@ import type * as http from "../http.js";
 import type * as inquiries from "../inquiries.js";
 import type * as inquiryEmails from "../inquiryEmails.js";
 import type * as lib_admin from "../lib/admin.js";
+import type * as lib_validation from "../lib/validation.js";
 import type * as media from "../media.js";
 import type * as mediaUrl from "../mediaUrl.js";
 import type * as menus from "../menus.js";
@@ -36,6 +38,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   access: typeof access;
   analytics: typeof analytics;
+  announcements: typeof announcements;
   auth: typeof auth;
   bootstrap: typeof bootstrap;
   content: typeof content;
@@ -45,6 +48,7 @@ declare const fullApi: ApiFromModules<{
   inquiries: typeof inquiries;
   inquiryEmails: typeof inquiryEmails;
   "lib/admin": typeof lib_admin;
+  "lib/validation": typeof lib_validation;
   media: typeof media;
   mediaUrl: typeof mediaUrl;
   menus: typeof menus;

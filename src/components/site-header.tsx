@@ -130,7 +130,7 @@ function SiteHeader({ playHomeIntro }: { playHomeIntro: boolean }) {
   return (
     <motion.header
       animate={{ y: isHidden || isHomeIntroActive ? "-100%" : "0%" }}
-      className={`teak-nav fixed inset-x-0 top-0 z-40 text-aberdeen-peach transition-[box-shadow] duration-500 will-change-transform ${
+      className={`teak-nav fixed inset-x-0 top-(--announcement-height) z-40 text-aberdeen-peach transition-[box-shadow] duration-500 will-change-transform ${
         isNavigationActive
           ? "is-active shadow-[0_12px_30px_color-mix(in_srgb,var(--color-kelp-ink)_28%,transparent)]"
           : "bg-transparent shadow-none"

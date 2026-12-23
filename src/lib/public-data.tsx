@@ -1,9 +1,11 @@
-import { useMutation, useQuery } from "convex/react"
+import { useMutation, useQueries, useQuery } from "convex/react"
+import type { RequestForQueries } from "convex/react"
 import type { FunctionReturnType } from "convex/server"
 import { createContext, useContext, useEffect, useMemo } from "react"
 import type { ReactNode } from "react"
 import { useLocation } from "react-router"
 import { api } from "../../convex/_generated/api"
+import type { Doc, Id } from "../../convex/_generated/dataModel"
 import { defaultEvents } from "../data/default-events"
 import type { PublicEvent } from "../data/default-events"
 import { localMenuNavigation, localMenuPages } from "../data/default-menus"
@@ -51,9 +53,10 @@ const MenuDataContext = createContext<{
 const EventsContext = createContext<PublicEvent[]>(defaultEvents)
 const StaffContext = createContext<PublicStaffMember[]>(defaultStaff)
 const InquiryContext = createContext<((input: InquiryInput) => Promise<unknown>) | null>(null)
-const SubscribeContext = createContext<((input: { email: string }) => Promise<unknown>) | null>(
-  null,
-)
+const SubscribeContext = createContext<
+  ((input: { email: string; popupId?: Id<"popups"> }) => Promise<unknown>) | null
+>(null)
+const AnnouncementContext = createContext<Doc<"announcementBars"> | null>(null)
 
 function getSessionId() {
   const key = "aberdeen-analytics-session"
@@ -62,6 +65,17 @@ function getSessionId() {
   const id = crypto.randomUUID()
   sessionStorage.setItem(key, id)
   return id
+}
+
+/** Unlike useQuery, a failure here only hides the bar instead of taking down the whole site. */
+function useAnnouncement(skip: boolean): Doc<"announcementBars"> | null {
+  const queries = useMemo(() => {
+    const requests: RequestForQueries = {}
+    if (!skip) requests.bar = { query: api.announcements.getPublic, args: {} }
+    return requests
+  }, [skip])
+  const { bar } = useQueries(queries)
+  return bar instanceof Error ? null : (bar ?? null)
 }
 
 export function PublicDataProvider({ children }: { children: ReactNode }) {
@@ -77,6 +91,7 @@ export function PublicDataProvider({ children }: { children: ReactNode }) {
   const menu = useQuery(api.menus.getPublicBySlug, menuSlug ? { slug: menuSlug } : "skip")
   const menuPages = useQuery(api.menus.listPublicNavigation, isAdmin ? "skip" : {})
   const popups = useQuery(api.popups.listPublic, isAdmin ? "skip" : {})
+  const announcement = useAnnouncement(isAdmin)
   const trackPageView = useMutation(api.analytics.trackPageView)
   const submitInquiry = useMutation(api.inquiries.submit)
   const subscribe = useMutation(api.subscribers.subscribe)
@@ -110,7 +125,9 @@ export function PublicDataProvider({ children }: { children: ReactNode }) {
               <InquiryContext.Provider value={submitInquiry}>
                 <SubscribeContext.Provider value={subscribe}>
                   <PopupsContext.Provider value={popups ?? noPopups}>
-                    {children}
+                    <AnnouncementContext.Provider value={announcement}>
+                      {children}
+                    </AnnouncementContext.Provider>
                   </PopupsContext.Provider>
                 </SubscribeContext.Provider>
               </InquiryContext.Provider>
@@ -187,6 +204,10 @@ export function usePublicEvents() {
 
 export function usePublicPopups() {
   return useContext(PopupsContext)
+}
+
+export function usePublicAnnouncement() {
+  return useContext(AnnouncementContext)
 }
 
 export function usePublicStaff() {

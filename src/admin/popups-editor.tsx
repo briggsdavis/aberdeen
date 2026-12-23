@@ -2,13 +2,15 @@ import { Eye, Megaphone, PencilSimple, Plus, Trash } from "@phosphor-icons/react
 import { useMutation, useQuery } from "convex/react"
 import type { FunctionReturnType } from "convex/server"
 import { ConvexError } from "convex/values"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { api } from "../../convex/_generated/api"
 import type { Id } from "../../convex/_generated/dataModel"
 import PopupDialog from "../components/popup-dialog"
 import type { PopupContent } from "../components/popup-dialog"
 import { toDateInput } from "../lib/date-input"
+import { useNow } from "../lib/use-now"
 import MediaLibrary from "./media-library"
+import { ScheduleDates, StatusBadge, parseDate } from "./schedule"
 import {
   EmptyState,
   Field,
@@ -39,6 +41,7 @@ const emptyPopup: PopupForm = {
   image: null,
   buttonLabel: "",
   buttonUrl: "",
+  collectEmail: false,
   page: "all",
   frequency: "visit",
   delaySeconds: "2",
@@ -62,32 +65,8 @@ const frequencyLabels: Record<Popup["frequency"], string> = {
   once: "Only once",
 }
 
-const statusStyles = {
-  Live: "bg-success/10 text-success",
-  Scheduled: "bg-aberdeen-blue/10 text-aberdeen-blue",
-  Ended: "bg-aberdeen-peach/40 text-kelp-ink/60",
-  Off: "bg-aberdeen-peach/40 text-kelp-ink/60",
-}
-
 const iconButton =
   "rounded-lg p-2.5 text-kelp-ink/45 hover:bg-aberdeen-peach/40 hover:text-aberdeen-blue"
-
-function popupStatus(popup: Popup, now: number): keyof typeof statusStyles {
-  if (!popup.active) return "Off"
-  if (popup.endsAt !== undefined && popup.endsAt <= now) return "Ended"
-  if (popup.startsAt !== undefined && popup.startsAt > now) return "Scheduled"
-  return "Live"
-}
-
-function formatDate(timestamp: number) {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" }).format(
-    timestamp,
-  )
-}
-
-function parseDate(value: string) {
-  return value ? new Date(value).getTime() : undefined
-}
 
 function toForm(popup: Popup): PopupForm {
   return {
@@ -98,6 +77,7 @@ function toForm(popup: Popup): PopupForm {
     imageMediaId: popup.imageMediaId,
     buttonLabel: popup.buttonLabel,
     buttonUrl: popup.buttonUrl,
+    collectEmail: popup.collectEmail ?? false,
     page: popup.page,
     frequency: popup.frequency,
     delaySeconds: String(popup.delaySeconds),
@@ -117,12 +97,7 @@ export default function PopupsEditor() {
   const [showMedia, setShowMedia] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
-  const [now, setNow] = useState(() => Date.now())
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 15_000)
-    return () => window.clearInterval(timer)
-  }, [])
+  const now = useNow()
 
   function openEditor(form: PopupForm) {
     setError("")
@@ -142,6 +117,7 @@ export default function PopupsEditor() {
       imageMediaId: form.imageMediaId,
       buttonLabel: form.buttonLabel,
       buttonUrl: form.buttonUrl,
+      collectEmail: form.collectEmail ?? false,
       page: form.page,
       frequency: form.frequency,
       delaySeconds: Number(form.delaySeconds),
@@ -184,7 +160,6 @@ export default function PopupsEditor() {
       ) : (
         <div className="grid gap-3">
           {popups.map((popup) => {
-            const status = popupStatus(popup, now)
             return (
               <article
                 className="flex flex-wrap items-center gap-4 rounded-xl border border-kelp-ink/15 bg-white p-4 shadow-sm"
@@ -202,21 +177,13 @@ export default function PopupsEditor() {
                     <h2 className="text-sm font-semibold break-words text-kelp-ink">
                       {popup.title}
                     </h2>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusStyles[status]}`}
-                    >
-                      {status}
-                    </span>
+                    <StatusBadge item={popup} now={now} />
                   </div>
                   <p className="mt-1 text-xs font-medium text-aberdeen-blue">
                     {pageLabels[popup.page] ?? popup.page} · {frequencyLabels[popup.frequency]}
+                    {popup.collectEmail ? " · Collects emails" : ""}
                   </p>
-                  {popup.startsAt !== undefined || popup.endsAt !== undefined ? (
-                    <p className="mt-1 text-xs text-kelp-ink/60">
-                      {popup.startsAt === undefined ? "" : `From ${formatDate(popup.startsAt)} `}
-                      {popup.endsAt === undefined ? "" : `Until ${formatDate(popup.endsAt)}`}
-                    </p>
-                  ) : null}
+                  <ScheduleDates item={popup} />
                 </div>
                 <div className="flex items-center gap-1">
                   <SecondaryButton
@@ -298,6 +265,20 @@ export default function PopupsEditor() {
                 </SecondaryButton>
               ) : null}
             </div>
+            <label className="flex items-start gap-3 rounded-lg border border-kelp-ink/15 p-3.5">
+              <input
+                checked={editing.collectEmail}
+                className="mt-0.5 h-4 w-4 accent-aberdeen-blue"
+                onChange={(event) => change({ collectEmail: event.target.checked })}
+                type="checkbox"
+              />
+              <span className="grid gap-1 text-sm font-semibold text-kelp-ink/80">
+                Add an email sign-up field
+                <span className="text-xs font-normal text-kelp-ink/60">
+                  New emails are added to Subscribers with this pop-up's title.
+                </span>
+              </span>
+            </label>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field hint="Optional" label="Button text">
                 <Input

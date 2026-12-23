@@ -4,6 +4,7 @@ import type { Doc, Id } from "./_generated/dataModel"
 import { mutation, query } from "./_generated/server"
 import type { MutationCtx, QueryCtx } from "./_generated/server"
 import { requireAdmin } from "./lib/admin"
+import { requireLink, requireSchedule } from "./lib/validation"
 import { mediaUrl } from "./mediaUrl"
 
 const popupValues = v.object({
@@ -12,6 +13,7 @@ const popupValues = v.object({
   imageMediaId: v.optional(v.id("mediaAssets")),
   buttonLabel: v.string(),
   buttonUrl: v.string(),
+  collectEmail: v.boolean(),
   page: v.string(),
   frequency: v.union(v.literal("visit"), v.literal("week"), v.literal("once")),
   delaySeconds: v.number(),
@@ -27,16 +29,8 @@ function cleanValues(values: Infer<typeof popupValues>) {
   if (Boolean(buttonLabel) !== Boolean(buttonUrl)) {
     throw new ConvexError("Add both button text and a button link, or leave both blank.")
   }
-  if (buttonUrl && !/^(\/(?!\/)|https?:\/\/|mailto:|tel:)/i.test(buttonUrl)) {
-    throw new ConvexError("Start the button link with / or https://")
-  }
-  if (
-    values.startsAt !== undefined &&
-    values.endsAt !== undefined &&
-    values.endsAt <= values.startsAt
-  ) {
-    throw new ConvexError("The end time must be after the start time.")
-  }
+  if (buttonUrl) requireLink(buttonUrl, "button link")
+  requireSchedule(values)
   if (!(values.delaySeconds >= 0 && values.delaySeconds <= 60)) {
     throw new ConvexError("The delay must be between 0 and 60 seconds.")
   }
@@ -46,6 +40,7 @@ function cleanValues(values: Infer<typeof popupValues>) {
     imageMediaId: values.imageMediaId,
     buttonLabel,
     buttonUrl,
+    collectEmail: values.collectEmail,
     page: values.page,
     frequency: values.frequency,
     delaySeconds: values.delaySeconds,
@@ -95,6 +90,7 @@ export const listPublic = query({
         image: await popupImage(ctx, popup),
         buttonLabel: popup.buttonLabel,
         buttonUrl: popup.buttonUrl,
+        collectEmail: popup.collectEmail,
         page: popup.page,
         frequency: popup.frequency,
         delaySeconds: popup.delaySeconds,

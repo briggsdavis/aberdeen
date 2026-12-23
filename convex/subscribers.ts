@@ -5,7 +5,7 @@ import { requireAdmin } from "./lib/admin"
 const emailPattern = /^[a-z0-9_][^\s@<>,;"]*@[^\s@<>,;"]+\.[^\s@<>,;"]+$/
 
 export const subscribe = mutation({
-  args: { email: v.string() },
+  args: { email: v.string(), popupId: v.optional(v.id("popups")) },
   handler: async (ctx, args) => {
     const email = args.email.trim().toLowerCase()
     if (email.length > 320 || !emailPattern.test(email)) {
@@ -16,7 +16,9 @@ export const subscribe = mutation({
       .query("subscribers")
       .withIndex("by_email", (q) => q.eq("email", email))
       .unique()
-    if (!existing) await ctx.db.insert("subscribers", { email })
+    if (existing) return null
+    const popup = args.popupId ? await ctx.db.get("popups", args.popupId) : null
+    await ctx.db.insert("subscribers", { email, popupTitle: popup?.title })
     return null
   },
 })

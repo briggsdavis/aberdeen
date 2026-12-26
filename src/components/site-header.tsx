@@ -141,7 +141,7 @@ function SiteHeader({ playHomeIntro }: { playHomeIntro: boolean }) {
       <div className="flex items-center justify-between px-5 py-4 md:px-8">
         <motion.div {...homeIntroReveal(0)}>
           <TransitionLink className="nav-logo block w-36 md:w-44" onClick={closeMenu} to="/">
-            <img alt="Aberdeen" src="/brand/aberdeen-wordmark-peach.png?v=2" />
+            <img alt="Aberdeen" src="/brand/aberdeen-wordmark-peach.webp" />
           </TransitionLink>
         </motion.div>
         <motion.nav

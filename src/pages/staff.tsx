@@ -185,7 +185,7 @@ function HiringSection() {
           alt=""
           aria-hidden="true"
           className="mt-8 h-auto w-full max-w-56 object-contain drop-shadow-xl"
-          src="/beach-towel.png"
+          src="/beach-towel.webp"
         />
       </motion.div>
       <motion.div className="self-end" {...fadeIn(0.12)}>

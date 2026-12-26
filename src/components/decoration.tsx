@@ -89,7 +89,7 @@ export function Decoration({ className = "", name, style }: DecorationProps) {
       className={`tilt-decoration pointer-events-none absolute select-none ${className}`}
       draggable={false}
       loading="lazy"
-      src={`/${name}.png`}
+      src={`/${name}.webp`}
       style={style}
     />
   )

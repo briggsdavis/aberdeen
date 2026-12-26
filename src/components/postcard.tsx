@@ -2,10 +2,10 @@ import { useState } from "react"
 import { ImageTilt } from "./image-tilt"
 
 const stampImages = [
-  "/sea-turtle.png",
-  "/oyster.png",
-  "/sunscreen-and-cocktail.png",
-  "/sun-hat.png",
+  "/sea-turtle.webp",
+  "/oyster.webp",
+  "/sunscreen-and-cocktail.webp",
+  "/sun-hat.webp",
 ]
 
 export function Postcard({

@@ -48,7 +48,7 @@ export function FramedPhoto({
 }) {
   if (!src) return null
 
-  const frameSrc = `/frames/torn-paper/frame-${variant}.png`
+  const frameSrc = `/frames/torn-paper/frame-${variant}.webp`
   const styles = frameStyles[variant]
 
   return (

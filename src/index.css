@@ -83,7 +83,7 @@
         rgb(from var(--site-surface-color) r g b / 0.5),
         rgb(from var(--site-surface-color) r g b / 0.5)
       ),
-      url("/background.png");
+      url("/background.webp");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -298,7 +298,7 @@
   }
 
   .postcard-paper {
-    background-image: url("/paper-grain.jpg");
+    background-image: url("/paper-grain.webp");
     background-position: center;
     background-size: cover;
     background-blend-mode: multiply;
@@ -306,14 +306,14 @@
 
   .teak-grain {
     background-color: #763712;
-    background-image: linear-gradient(rgb(33 14 5 / 0.08), rgb(33 14 5 / 0.08)), url("/teak.jpg");
+    background-image: linear-gradient(rgb(33 14 5 / 0.08), rgb(33 14 5 / 0.08)), url("/teak.webp");
     background-position: center;
     background-size: cover;
   }
 
   .teak-menu-panel {
     background-color: #5b2b0f;
-    background-image: linear-gradient(rgb(20 8 3 / 0.22), rgb(20 8 3 / 0.22)), url("/teak.jpg");
+    background-image: linear-gradient(rgb(20 8 3 / 0.22), rgb(20 8 3 / 0.22)), url("/teak.webp");
     background-position: center;
     background-size: cover;
   }
@@ -327,7 +327,7 @@
     z-index: -1;
     inset: 0;
     background-color: #763712;
-    background-image: linear-gradient(rgb(33 14 5 / 0.18), rgb(33 14 5 / 0.18)), url("/teak.jpg");
+    background-image: linear-gradient(rgb(33 14 5 / 0.18), rgb(33 14 5 / 0.18)), url("/teak.webp");
     background-position: center 52%;
     background-size: cover;
     content: "";

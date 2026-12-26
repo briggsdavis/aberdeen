@@ -599,7 +599,7 @@ function ReservationsSection() {
                 className="w-full max-w-64 -rotate-6 drop-shadow-xl select-none xl:max-w-80"
                 draggable={false}
                 loading="lazy"
-                src="/seagull.png"
+                src="/seagull.webp"
               />
             </div>
           </div>

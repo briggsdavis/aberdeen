@@ -96,7 +96,7 @@ function AdminAuthForm() {
         <img
           alt="Aberdeen"
           className="relative w-44"
-          src="/brand/aberdeen-wordmark-peach.png?v=2"
+          src="/brand/aberdeen-wordmark-peach.webp"
         />
         <div className="relative max-w-xl">
           <p className="font-utility text-xs tracking-[0.2em] uppercase">Content management</p>
@@ -110,7 +110,7 @@ function AdminAuthForm() {
           <img
             alt="Aberdeen"
             className="mb-10 w-40 lg:hidden"
-            src="/brand/aberdeen-wordmark-blue.png"
+            src="/brand/aberdeen-wordmark-blue.webp"
           />
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-aberdeen-blue uppercase">
@@ -234,7 +234,7 @@ function AdminShell() {
   const sidebar = (
     <aside className="flex h-full w-64 shrink-0 flex-col bg-aberdeen-blue px-3 py-4 text-white">
       <div className="flex h-14 items-center justify-between px-2">
-        <img alt="Aberdeen" className="w-36" src="/brand/aberdeen-wordmark-peach.png?v=2" />
+        <img alt="Aberdeen" className="w-36" src="/brand/aberdeen-wordmark-peach.webp" />
         <button
           aria-label="Close navigation"
           className="grid h-9 w-9 place-items-center rounded-lg text-white/60 hover:bg-white/10 hover:text-white lg:hidden"
@@ -397,7 +397,7 @@ function AdminShell() {
           >
             <List size={19} />
           </button>
-          <img alt="Aberdeen" className="ml-4 w-32" src="/brand/aberdeen-wordmark-blue.png" />
+          <img alt="Aberdeen" className="ml-4 w-32" src="/brand/aberdeen-wordmark-blue.webp" />
         </header>
         <main className="mx-auto w-full max-w-[1700px] p-4 md:p-6 lg:p-8">
           <Routes>

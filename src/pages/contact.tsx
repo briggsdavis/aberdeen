@@ -69,7 +69,7 @@ function ContactPage() {
           alt=""
           aria-hidden="true"
           className="no-under-shadow absolute right-[-3rem] bottom-[-2rem] w-[14rem] rotate-6 drop-shadow-xl md:right-[-4rem] md:bottom-[-3rem] md:w-[20rem]"
-          src="/beach-chair.png"
+          src="/beach-chair.webp"
         />
         <motion.div className="relative z-10 max-w-6xl" {...fadeIn()}>
           <h1

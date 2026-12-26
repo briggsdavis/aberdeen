@@ -56,7 +56,7 @@ function SiteFooter() {
             <img
               alt="Aberdeen"
               className="w-full max-w-md"
-              src="/brand/aberdeen-wordmark-blue.png"
+              src="/brand/aberdeen-wordmark-blue.webp"
             />
           </div>
           <div className="mx-auto w-24 lg:mx-0 lg:w-28">
@@ -64,7 +64,7 @@ function SiteFooter() {
               alt=""
               aria-hidden="true"
               className="h-auto w-full object-contain drop-shadow-xl"
-              src="/oyster.png"
+              src="/oyster.webp"
             />
           </div>
           <p className="max-w-lg font-playful text-2xl leading-tight text-aberdeen-blue md:text-3xl lg:justify-self-end">
